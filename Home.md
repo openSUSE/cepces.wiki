@@ -1,8 +1,33 @@
-Welcome to the cepces wiki!
+# Overview
 
-More information will come here shortly with a simple scenario on how to use this project, as well as repositories for:
+`cepces` is an application for enrolling certificates through CEP and CES. It currently requires [certmonger][certmonger] to operate, but may eventually be extended to a standalone application.
 
-* Fedora 24
-* Fedora Rawhide
-* Enterprise Linux 7 (e.g. CentOS 7)
-* Ubuntu Xenial 16.04
+## Features
+
+* Integrates seamlessly with [certmonger][certmonger] for automatic certificate renewal.
+* Supports unattended certificate enrollment from a [Microsoft Windows Server][windowsserver] running [Active Directory Certificate Services][adcs] through CEP and CES.
+* Uses Kerberos for authentication.
+
+## Limitations
+
+* Only works with certificate templates that can be used without manual intervention (i.e. no approval is required)
+* Only Kerberos is supported for authentication
+* Has only been tested with [Microsoft Windows Server 2012 R2][windowsserver]
+
+## Requirements
+
+* An existing PKI with a [Microsoft Windows Server][windowsserver] as an issuing CA
+* certmonger 
+* [Python][python] 3.3 or greater
+* Dependencies specified in `requirements.txt`, most notably:
+    * [`cement`][python-cement] 2.8 or greater
+    * [`requests`][python-requests]
+    * [`requests-kerberos`][python-requests-kerberos]
+
+[adcs]: https://technet.microsoft.com/en-us/windowsserver/dd448615.aspx
+[certmonger]: https://fedorahosted.org/certmonger/
+[python]: https://www.python.org/
+[python-cement]: https://pypi.python.org/pypi/cement/
+[python-requests]: https://pypi.python.org/pypi/requests/
+[python-requests-kerberos]: https://pypi.python.org/pypi/requests-kerberos/
+[windowsserver]: https://www.microsoft.com/windowsserver/
