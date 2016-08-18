@@ -8,7 +8,7 @@ It is supported on the following systems:
 * [Fedora 24][fedora]
 * [Ubuntu 16.04 (Xenial Xerus)][ubuntu]
 
-Please see the pages regarding [[Installation]], [[Configuration]], and [[Usage]] on how to use this application, as well as the [[Scenarios]] for hints on how to use it in a a possible deployment.
+Please see the pages regarding [[Installation]], [[Configuration]], and [[Usage]] on how to use this application, as well as the [[Scenarios]] for hints on how to use deploy it in a hypothetical environment.
 
 ## Features
 
