@@ -17,8 +17,11 @@ To install the application manually, follow these steps:
 `cepces` should now be installed on your system. The Python library should be in the system's default package location, with the following extra files outside:
 * `/usr/local/etc/cepces/cepces.conf.dist`
 * `/usr/local/etc/cepces/cepces-submit.conf.dist`
-* `/usr/local/sbin/cepces`
-* `/usr/local/sbin/cepces-submit`
+* `/usr/local/libexec/certmonger`
+
+Add the provider to `certmonger`:
+
+        # getcert add-ca -c cepces -e /usr/local/libexec/certmonger
 
 Please consult the [[Configuration]] page for information on how to proceed.
 
