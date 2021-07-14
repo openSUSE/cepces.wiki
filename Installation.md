@@ -86,7 +86,16 @@ $ sudo apt-get install cepces
 
 `cepces` should now be installed on your system. Please consult the [[Configuration]] page for information on how to proceed.
 
+# Installing on openSUSE Tumbleweed
+
+The application is provided through the [default][os-tw] repositories on Tumbleweed.
+
+```
+$ sudo zypper in cepces
+```
+
 [copr]: https://copr.fedorainfracloud.org/
 [copr-ufven]: https://copr.fedorainfracloud.org/coprs/ufven/cepces/
 [epel]: https://fedoraproject.org/wiki/EPEL
 [ppa-ufven]: https://launchpad.net/~ufven/+archive/ubuntu/cepces
+[os-tw]: https://software.opensuse.org/package/cepces
