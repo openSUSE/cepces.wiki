@@ -1,12 +1,13 @@
 # Overview
 
-`cepces` is an application for enrolling certificates through CEP and CES. It currently requires [certmonger][certmonger] to operate, but may eventually be extended to a standalone application.
+`cepces` is an application for enrolling certificates through CEP and CES. It currently requires [certmonger][certmonger] to operate.
 
 It is supported on the following systems:
 
 * [Enterprise Linux 7 (CentOS 7)][centos]
 * [Fedora 24][fedora]
 * [Ubuntu 16.04 (Xenial Xerus)][ubuntu]
+* [openSUSE Tumbleweed][opensuse]
 
 Please see the pages regarding [[Installation]], [[Configuration]], and [[Usage]] on how to use this application, as well as the [[Scenarios]] for hints on how to use deploy it in a hypothetical environment.
 
@@ -42,3 +43,4 @@ Please see the pages regarding [[Installation]], [[Configuration]], and [[Usage]
 [python-requests-kerberos]: https://pypi.python.org/pypi/requests-kerberos/
 [ubuntu]: http://www.ubuntu.com/
 [windowsserver]: https://www.microsoft.com/windowsserver/
+[opensuse]: https://software.opensuse.org/package/cepces
