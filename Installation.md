@@ -6,9 +6,17 @@ To install the application manually, follow these steps:
 
 1. Obtain the latest source tarball from the [releases](/ufven/cepces/releases) page.
 1. Extract the source and change your working directory into the extracted source directory (e.g. `cepces-X.Y.Z`).
+1. Install development requirements:
+
+        # dnf install -y krb5-devel gcc platform-python-devel
+
+1. Upgrade Pip (if required)
+
+        # python3 -m pip install --upgrade pip
+
 1. Install all the Python requirements:
         
-        # pip3 install -r requirements.txt
+        # python3 -m pip install -r requirements.txt --user
     
 1. Install `cepces`:
         
@@ -16,7 +24,7 @@ To install the application manually, follow these steps:
     
 `cepces` should now be installed on your system. The Python library should be in the system's default package location, with the following extra files outside:
 * `/usr/local/etc/cepces/cepces.conf.dist`
-* `/usr/local/etc/cepces/cepces-submit.conf.dist`
+* `/usr/local/etc/cepces/logging.conf.dist`
 * `/usr/local/libexec/certmonger`
 
 Add the provider to `certmonger`:
@@ -25,9 +33,32 @@ Add the provider to `certmonger`:
 
 Please consult the [[Configuration]] page for information on how to proceed.
 
-# Installing on Enterprise Linux 7
+# Installing on Enterprise Linux 8
 
-The application is provided through a [copr][copr] repository for Enterprise Linux 7. It requires [Extra Packages for Enterprise Linux (EPEL)][epel] for some dependencies. In the case of CentOS 7, this requirement can easily be satisfied by installing the package `epel-release`:
+The application is provided through the [Extra Packages for Enterprise Linux (EPEL)][epel] repository, this requirement can be satisfied by installing the package `epel-release-latest-8`:
+```
+# dnf install -y epel-release-latest-8
+```
+
+Once EPEL is present, install the `cepces` package and dependencies:
+
+```
+# dnf install -y cepces cepces-selinux cepces-certmonger certmonger
+```
+
+`cepces` should now be installed on your system. Please consult the [[Configuration]] page for information on how to proceed.
+
+# Installing on other Operating Systems
+
+The copr RPM and DEB repositories are not actively maintained, and the packages found here are quite out of date.
+The instructions below are still relevant, however it is recommended to perform a manual install on these Operating Systems.
+
+
+## Installing on Enterprise Linux 7
+
+The application is provided through a [copr][copr] repository for Enterprise Linux 7. It requires [Extra Packages for Enterprise Linux (EPEL)][epel] for some dependencies. In the case of CentOS 7, this requirement can easily be satisfied by installing the package `epel-release`.
+
+
 
 ```
 # yum install epel-release

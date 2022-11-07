@@ -4,6 +4,7 @@
 
 It is supported on the following systems:
 
+* [Enterprise Linux 8 (RHEL 8 / Rocky / Alma)][redhat]
 * [Enterprise Linux 7 (CentOS 7)][centos]
 * [Fedora 24][fedora]
 * [Ubuntu 16.04 (Xenial Xerus)][ubuntu]
@@ -29,18 +30,19 @@ Please see the pages regarding [[Installation]], [[Configuration]], and [[Usage]
 * certmonger 
 * [Python][python] 3.3 or greater
 * Dependencies specified in `requirements.txt`, most notably:
-    * [`cement`][python-cement] 2.8 or greater
+    * [`cryptography`][python-cryptography]
     * [`requests`][python-requests]
-    * [`requests-kerberos`][python-requests-kerberos]
+    * [`requests_gssapi`][python-requests-kerberos]
 
 [adcs]: https://technet.microsoft.com/en-us/windowsserver/dd448615.aspx
 [centos]: https://centos.org/
 [certmonger]: https://fedorahosted.org/certmonger/
 [fedora]: https://getfedora.org/
 [python]: https://www.python.org/
-[python-cement]: https://pypi.python.org/pypi/cement/
+[python-cryptography]: https://pypi.org/project/cryptography/
 [python-requests]: https://pypi.python.org/pypi/requests/
-[python-requests-kerberos]: https://pypi.python.org/pypi/requests-kerberos/
+[python-requests-gssapi]: https://pypi.org/project/requests-gssapi/
+[redhat]: https://access.redhat.com/products/red-hat-enterprise-linux
 [ubuntu]: http://www.ubuntu.com/
 [windowsserver]: https://www.microsoft.com/windowsserver/
 [opensuse]: https://software.opensuse.org/package/cepces
