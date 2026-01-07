@@ -1,48 +1,68 @@
 # Overview
-
-`cepces` is an application for enrolling certificates through CEP and CES. It currently requires [certmonger][certmonger] to operate.
+                                                                                          
+`cepces` is an application for enrolling certificates through CEP and CES. It
+requires [certmonger][certmonger] to operate.
+                                                                                          
+Only simple deployments using Microsoft Active Directory Certificate Services
+have been tested.                                                                         
+                                                                                          
+For more up-to-date information and further documentation, please visit the
+project's home page at: https://github.com/openSUSE/cepces
 
 It is supported on the following systems:
 
-* [Enterprise Linux 8 (RHEL 8 / Rocky / Alma)][redhat]
-* [Enterprise Linux 7 (CentOS 7)][centos]
-* [Fedora 24][fedora]
-* [Ubuntu 16.04 (Xenial Xerus)][ubuntu]
-* [openSUSE Tumbleweed][opensuse]
+- [RHEL / CentOS / Fedora][redhat]
+- [openSUSE Tumbleweed][opensuse]
 
-Please see the pages regarding [[Installation]], [[Configuration]], and [[Usage]] on how to use this application, as well as the [[Scenarios]] for hints on how to use deploy it in a hypothetical environment.
+Please see the pages regarding [[Installation]], [[Configuration]], and
+[[Usage]] on how to use this application, as well as the [[Scenarios]] for
+hints on how to deploy it in a hypothetical environment.
 
 ## Features
 
-* Integrates seamlessly with [certmonger][certmonger] for automatic certificate renewal.
-* Supports unattended certificate enrollment from a [Microsoft Windows Server][windowsserver] running [Active Directory Certificate Services][adcs] through CEP and CES.
-* Uses Kerberos for authentication.
+- Integrates seamlessly with [certmonger][certmonger] for automatic certificate
+  renewal.
+- Supports unattended certificate enrollment from a [Microsoft Windows
+  Server][windowsserver] running [Active Directory Certificate Services][adcs]
+  through CEP and CES.
+- Multiple authentication methods supported:
+  - **Kerberos (GSSAPI)** - Requires the client to be a Windows Domain Member
+    with a valid Kerberos keytab
+  - **Username and Password** - Allows authentication using domain credentials
+  - **Certificate** - Uses client certificates for authentication
+  - **Anonymous** - No authentication (for testing or specific deployments)
 
 ## Limitations
 
-* Only works with certificate templates that can be used without manual intervention (i.e. no approval is required)
-* Only Kerberos is supported for authentication
-* Has only been tested with [Microsoft Windows Server 2012 R2][windowsserver]
+- Only works with certificate templates that can be used without manual
+  intervention (i.e. no approval is required)
 
 ## Requirements
 
-* An existing PKI with a [Microsoft Windows Server][windowsserver] as an issuing CA
-* certmonger 
-* [Python][python] 3.3 or greater
-* Dependencies specified in `requirements.txt`, most notably:
-    * [`cryptography`][python-cryptography]
-    * [`requests`][python-requests]
-    * [`requests_gssapi`][python-requests-kerberos]
+- An existing PKI with a [Microsoft Windows Server][windowsserver] as an
+  issuing CA
+- [certmonger][certmonger]
+- [Python][python] 3.10 or later
+- Dependencies specified in `pyproject.toml`, most notably:
+  - [`cryptography`][python-cryptography]
+  - [`requests`][python-requests]
+  - [`requests_gssapi`][python-requests-gssapi]
 
-[adcs]: https://technet.microsoft.com/en-us/windowsserver/dd448615.aspx
-[centos]: https://centos.org/
-[certmonger]: https://fedorahosted.org/certmonger/
-[fedora]: https://getfedora.org/
+### Optional Dependencies
+
+For credential management and secure password storage:
+
+- **keyutils** - Provides the `keyctl` utility for storing credentials in the
+  Linux kernel keyring (recommended for production use)
+- **pinentry** - Provides secure password prompting functionality. Falls back
+  to `kdialog` or `zenity` if not available.
+
+[adcs]: https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/
+[certmonger]: https://pagure.io/certmonger/
 [python]: https://www.python.org/
 [python-cryptography]: https://pypi.org/project/cryptography/
-[python-requests]: https://pypi.python.org/pypi/requests/
+[python-requests]: https://pypi.org/project/requests/
 [python-requests-gssapi]: https://pypi.org/project/requests-gssapi/
 [redhat]: https://access.redhat.com/products/red-hat-enterprise-linux
-[ubuntu]: http://www.ubuntu.com/
-[windowsserver]: https://www.microsoft.com/windowsserver/
+[windowsserver]: https://www.microsoft.com/windows-server/
 [opensuse]: https://software.opensuse.org/package/cepces
